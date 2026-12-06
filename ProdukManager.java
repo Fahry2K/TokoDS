@@ -33,12 +33,46 @@ public class ProdukManager {
     }
 
     public void tampilKategori() {
-        // TODO: tampilkan isi TreeSet kategori (otomatis urut & unik)
+        if (kategori.isEmpty()) {
+            System.out.println("(belum ada kategori)");
+            return;
+        }
+        for (String namaKategori : kategori) {
+            System.out.println(namaKategori);
+        }
     }
 
-    // TODO: urutkan daftar dengan Collections.sort + Comparator buatan sendiri
-    // (class biasa yang implements Comparator<Produk>, TANPA lambda)
-    public void urutkanHarga() { }
-    public void urutkanNama() { }
-    public void urutkanStok() { }
+    public void urutkanHarga() {
+        Collections.sort(daftar, new ComparatorHarga());
+    }
+
+    public void urutkanNama() {
+        Collections.sort(daftar, new ComparatorNama());
+    }
+
+    public void urutkanStok() {
+        Collections.sort(daftar, new ComparatorStok());
+    }
+
+    private static class ComparatorHarga implements Comparator<Produk> {
+        public int compare(Produk a, Produk b) {
+            if (a.getHarga() < b.getHarga()) return -1;
+            if (a.getHarga() > b.getHarga()) return 1;
+            return 0;
+        }
+    }
+
+    private static class ComparatorNama implements Comparator<Produk> {
+        public int compare(Produk a, Produk b) {
+            return a.getNama().compareToIgnoreCase(b.getNama());
+        }
+    }
+
+    private static class ComparatorStok implements Comparator<Produk> {
+        public int compare(Produk a, Produk b) {
+            if (a.getStok() < b.getStok()) return -1;
+            if (a.getStok() > b.getStok()) return 1;
+            return 0;
+        }
+    }
 }
